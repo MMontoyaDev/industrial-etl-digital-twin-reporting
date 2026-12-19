@@ -1,0 +1,1036 @@
+@page {
+    size: A4 landscape;
+    margin: 10mm 11mm 12mm 11mm;
+
+    @bottom-left {
+        content: "Ingeniería de Datos y Procesos · Miguel Ángel Montoya García";
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 9.5pt;
+        font-weight: 600;
+        color: #475569;
+    }
+
+    @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #475569;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 8.5pt;
+    line-height: 1.35;
+    color: #1E293B;
+    background: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- Control de páginas --- */
+.page {
+    page-break-after: always;
+    break-after: page;
+}
+
+.page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+}
+
+/* --- Cabecera de secciones --- */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 8px !important;
+}
+
+.section-header h2,
+.card-title-lg {
+    font-size: 12pt !important;
+    font-weight: 800 !important;
+    color: #0F172A !important;
+    letter-spacing: 0.3px !important;
+    border-bottom: none !important;
+    border-left: 4px solid #76A93B !important;
+    /* Verde corporativo */
+    padding: 1px 0 1px 9px !important;
+    margin: 0 0 8px 0 !important;
+    line-height: 1.15 !important;
+    text-transform: uppercase;
+}
+
+.section-header h2 {
+    margin-bottom: 0 !important;
+}
+
+.section-header .sec-tag {
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: #2C5282;
+    background: #EFF6FF;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* --- Tiras de KPIs --- */
+.kpi-strip {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.kpi-box {
+    flex: 1;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-top: 3px solid #1E3A5F;
+    border-radius: 5px;
+    padding: 7px 10px;
+}
+
+.kpi-box.accent-teal {
+    border-top-color: #0D9488;
+}
+
+.kpi-box.accent-amber {
+    border-top-color: #D97706;
+}
+
+.kpi-box.accent-red {
+    border-top-color: #DC2626;
+}
+
+.kpi-box .kpi-label {
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #64748B;
+    font-weight: 600;
+}
+
+.kpi-box .kpi-value {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin-top: 2px;
+}
+
+.kpi-box .kpi-sub {
+    font-size: 7.5pt;
+    color: #475569;
+    font-weight: 500;
+}
+
+/* --- Bento Grid --- */
+.grid-2 {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: stretch;
+}
+
+.col-42 { width: 42%; }
+.col-58 { width: 58%; }
+.col-50 { width: 50%; }
+.col-54 { width: 54%; }
+.col-46 { width: 46%; }
+.col-62 { width: 62%; }
+.col-38 { width: 38%; }
+
+/* --- Recuadros madre (.card / .card-p1) --- */
+.card,
+.card-p1 {
+    background-color: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    border-left: 1px solid #E2E8F0;
+    border-right: 1.5px solid #CBD5E1;
+    border-bottom: 2px solid #94A3B8;
+    border-radius: 7px;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.grid-2 > .card {
+    margin-bottom: 0;
+}
+
+.card-title {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #1E3A5F;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+/* --- Tablas ejecutivas --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+}
+
+thead {
+    display: table-header-group;
+}
+
+tr {
+    page-break-inside: avoid;
+}
+
+th {
+    background: #1E3A5F;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 7.2pt;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    padding: 5px 6px;
+    text-align: center;
+    border: 1px solid #1E3A5F;
+}
+
+td {
+    padding: 4.5px 6px;
+    border-bottom: 1px solid #E2E8F0;
+    vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+    background: #F8FAFC;
+}
+
+tr.row-total td {
+    background: #EFF6FF;
+    font-weight: 700;
+    border-top: 1.5px solid #1E3A5F;
+    border-bottom: 1.5px solid #1E3A5F;
+    color: #0F172A;
+}
+
+tr.row-highlight td {
+    background: #FFFBEB;
+}
+
+.t-left { text-align: left; }
+.t-center { text-align: center; }
+.t-right { text-align: right; }
+.fw-bold { font-weight: 700; }
+
+.txt-red {
+    color: #B91C1C;
+    font-weight: 700;
+}
+
+.txt-muted {
+    color: #64748B;
+    font-style: italic;
+    font-size: 7.5pt;
+}
+
+/* --- Cajas de explicación / diagnóstico --- */
+.diag-box,
+.diag-box-p1 {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 3.5px solid #0F172A;
+    border-radius: 5px;
+    padding: 8px 11px;
+    margin-top: 8px;
+}
+
+.diag-box.alert-box {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    border-left-color: #D97706;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.diag-box .diag-title,
+.diag-box-p1 .diag-title {
+    font-size: 7.8pt;
+    font-weight: 800;
+    color: #000000;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.diag-box.alert-box .diag-title {
+    color: #92400E;
+}
+
+.diag-box ul {
+    margin-left: 14px;
+    font-size: 8pt;
+    color: #1E293B;
+}
+
+.diag-box li {
+    margin-bottom: 3px;
+    color: #1E293B;
+}
+
+.diag-box li:last-child {
+    margin-bottom: 0;
+}
+
+.diag-foot {
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px solid #E2E8F0;
+    font-size: 7pt;
+    color: #64748B;
+}
+
+/* --- Badges --- */
+.badge {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 3px;
+    font-size: 7pt;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-red { background: #FEE2E2; color: #991B1B; }
+.badge-amber { background: #FEF3C7; color: #92400E; }
+.badge-blue { background: #DBEAFE; color: #1E40AF; }
+.badge-muted { background: #F1F5F9; color: #475569; }
+
+.badge-mini {
+    padding: 0.5px 4px;
+    font-size: 6.5pt;
+    margin-left: 3px;
+    vertical-align: middle;
+}
+
+/* --- Cajas auxiliares --- */
+.svg-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.impact-strip-3d {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+    padding: 7px 10px;
+    margin-top: 8px;
+}
+
+.impact-strip-3d .imp-item { text-align: center; }
+
+.impact-strip-3d .imp-lbl {
+    font-size: 6.8pt;
+    text-transform: uppercase;
+    color: #64748B;
+    font-weight: 600;
+}
+
+.impact-strip-3d .imp-val {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.summary-kv {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.summary-kv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 8px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    font-size: 8.2pt;
+}
+
+.summary-kv-row .kv-val {
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 12px;
+    color: #64748B;
+    font-style: italic;
+    background: #F8FAFC;
+    border-radius: 4px;
+}
+
+/* =========================================================
+   PÁGINA 1 · CABECERA, MERMA GLOBAL Y BALANCE
+   ========================================================= */
+.p1-banner {
+    display: table;
+    width: 100%;
+    background: linear-gradient(135deg, #1E3A5F 0%, #28527A 100%);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 6px 14px;
+    margin-bottom: 8px;
+}
+
+.p1-banner-logo,
+.p1-banner-left,
+.p1-banner-right {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.p1-banner-logo {
+    width: 21%;
+    padding-right: 14px;
+}
+
+.p1-logo-box {
+    background: #FFFFFF;
+    border-radius: 6px;
+    padding: 4px 10px;
+    display: inline-block;
+    line-height: 0;
+}
+
+.p1-logo-box svg,
+.p1-logo-box img {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+.p1-banner-left {
+    width: 56%;
+}
+
+.p1-banner-left h1 {
+    margin: 0;
+    font-size: 20pt;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #FFFFFF;
+}
+
+.p1-subtitle {
+    font-size: 10.4pt;
+    color: #DBEAFE;
+    margin-top: 3px;
+    font-weight: 400;
+}
+
+.p1-banner-right {
+    width: 23%;
+    text-align: right;
+}
+
+.p1-period-box {
+    display: inline-block;
+    background: #102A43;
+    border: 1px solid #3B6998;
+    border-radius: 6px;
+    padding: 7px 14px;
+    text-align: left;
+}
+
+.p1-period-label {
+    font-size: 7.2pt;
+    color: #93C5FD;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 3px;
+}
+
+.p1-period-val {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.35;
+}
+
+.p1-date-tag {
+    display: inline-block;
+    width: 34px;
+    font-size: 8pt;
+    font-weight: 400;
+    color: #BFDBFE;
+}
+
+.card-p1 {
+    padding: 8px 13px;
+    margin-bottom: 7px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.merma-grid-4 {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 9px 0;
+    margin: 0 -9px 7px -9px;
+}
+
+.merma-col {
+    display: table-cell;
+    vertical-align: top;
+    text-align: center;
+    background: #F3FAF5;
+    border: 1px solid #A3D9B1;
+    border-left: 4px solid #166534;
+    border-radius: 6px;
+    padding: 8px 8px 10px 8px;
+}
+
+.merma-col.destacado {
+    vertical-align: middle;
+    padding: 12px 10px;
+}
+
+.merma-svg {
+    height: 76px;
+    margin-bottom: 4px;
+}
+
+.merma-title {
+    font-size: 10.2pt;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: 0.2px;
+}
+
+.merma-col.destacado .merma-title {
+    font-size: 10.8pt;
+    color: #991B1B;
+}
+
+.merma-sub {
+    font-size: 9.2pt;
+    color: #334155;
+    margin-top: 1px;
+    margin-bottom: 6px;
+}
+
+.merma-col.destacado .merma-sub {
+    font-size: 9.4pt;
+    color: #7F1D1D;
+    margin-bottom: 10px;
+}
+
+.merma-masa {
+    font-size: 12.5pt;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.15;
+}
+
+.merma-col.destacado .merma-masa {
+    color: #B91C1C;
+    font-size: 16.5pt;
+}
+
+.merma-pct {
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: #166534;
+    margin-top: 2px;
+}
+
+.merma-col.destacado .merma-pct {
+    font-size: 12.5pt;
+    margin-top: 3px;
+}
+
+/* Sub-bloque Bloques Reaprovechados */
+.downgrade-card {
+    position: relative;
+    background: #F3FAF5;
+    border: 1px solid #A3D9B1;
+    border-left: 4px solid #166534;
+    border-radius: 6px;
+    padding: 8px 13px 7px 13px;
+    margin-top: 4px;
+}
+
+.downgrade-body {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.downgrade-info,
+.downgrade-metrics,
+.downgrade-svgs {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.downgrade-info { width: 40%; }
+
+.downgrade-title {
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: 0.2px;
+}
+
+.downgrade-sub {
+    font-size: 9.8pt;
+    color: #475569;
+    margin-top: 3px;
+}
+
+.downgrade-metrics {
+    width: 21%;
+    text-align: center;
+    border-left: 1px dashed #86C79A;
+    border-right: 1px dashed #86C79A;
+}
+
+.downgrade-masa {
+    font-size: 14pt;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.downgrade-pct {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #166534;
+    margin-top: 2px;
+}
+
+.downgrade-svgs {
+    width: 39%;
+    text-align: right;
+}
+
+.defect-box {
+    display: inline-block;
+    text-align: center;
+    margin-left: 12px;
+    vertical-align: middle;
+}
+
+.defect-box span {
+    display: block;
+    font-size: 7.6pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin-top: -1px;
+}
+
+.downgrade-note-wrap {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid #A3D9B1;
+}
+
+.downgrade-badge {
+    display: inline-block;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 7.5pt;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    margin-bottom: 5px;
+}
+
+.downgrade-footnote {
+    font-size: 9pt;
+    line-height: 1.35;
+    color: #0F172A;
+    font-weight: 700;
+    font-style: italic;
+}
+
+/* División Balance (izquierda) + Lectura (derecha) */
+.balance-split {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.balance-left {
+    display: table-cell;
+    width: 44%;
+    vertical-align: top;
+    padding-right: 16px;
+}
+
+.balance-right {
+    display: table-cell;
+    width: 56%;
+    vertical-align: middle;
+}
+
+.diag-box-p1 {
+    margin-top: 0;
+    padding: 12px 15px;
+}
+
+.diag-box-p1 .diag-title {
+    font-size: 9.5pt;
+    margin-bottom: 5px;
+}
+
+.diag-text {
+    font-size: 9.8pt;
+    line-height: 1.5;
+    color: #1E293B;
+}
+
+/* Tabla Balance de Transformación */
+.data-table-p1 {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table-p1 thead tr,
+.data-table-p1 th {
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    border: none;
+    font-size: 8.3pt;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+.data-table-p1 th:first-child,
+.data-table-p1 td:first-child {
+    text-align: left;
+    padding-left: 10px;
+}
+
+.data-table-p1 th.num,
+.data-table-p1 td.num {
+    text-align: right;
+    padding-right: 10px;
+}
+
+.data-table-p1 tbody tr:nth-child(odd) { background-color: #FFFFFF; }
+.data-table-p1 tbody tr:nth-child(even) { background-color: #F4F7FA; }
+
+.data-table-p1 tbody td {
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+    color: #1E293B;
+    font-size: 9pt;
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+.data-table-p1 tbody tr.total-row,
+.data-table-p1 tbody tr:last-child {
+    background-color: #F1F5F9;
+}
+
+.data-table-p1 tbody tr.total-row td,
+.data-table-p1 tbody tr:last-child td {
+    font-weight: 800;
+    color: #0F172A;
+    border-top: 2px solid #1E3A5F;
+    border-bottom: 1.5px solid #1E3A5F;
+}
+
+/* =========================================================
+   PÁGINA 2 UNIFICADA · INCIDENCIAS + ARRANQUE/FIN Y CAMBIOS
+   ========================================================= */
+.p2-section-gap { height: 20px; }
+
+.page-2 .section-header {
+    margin-bottom: 6px;
+    padding-bottom: 3px;
+}
+
+.page-2 .section-header h2 {
+    font-size: 13pt;
+    margin-bottom: 6px;
+}
+
+.page-2 .kpi-strip { margin-bottom: 6px; }
+
+.page-2 .kpi-box {
+    padding: 4px 5px;
+    text-align: center;
+}
+
+.page-2 .kpi-label {
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-align: center;
+}
+
+.page-2 .kpi-value {
+    font-size: 13pt;
+    text-align: center;
+}
+
+.page-2 .kpi-sub { font-size: 8.8pt; }
+
+.page-2 .kpi-strip:first-of-type {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 6px 0;
+    margin: 0 -6px 6px -6px;
+}
+
+.page-2 .kpi-strip:first-of-type .kpi-box {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.page-2 .kpi-strip:first-of-type .kpi-box:nth-child(1) { width: 14.5%; }
+.page-2 .kpi-strip:first-of-type .kpi-box:nth-child(2) { width: 20.5%; }
+.page-2 .kpi-strip:first-of-type .kpi-box:nth-child(3) { width: 16%; }
+.page-2 .kpi-strip:first-of-type .kpi-box:nth-child(4) { width: 15%; }
+.page-2 .kpi-strip:first-of-type .kpi-box:nth-child(5) { width: 17%; }
+.page-2 .kpi-strip:first-of-type .kpi-box:nth-child(6) { width: 17%; }
+.page-2 .kpi-strip:first-of-type .kpi-box:nth-child(2) .kpi-label { white-space: nowrap; }
+
+.page-2 .card {
+    padding: 7px 11px;
+    margin-bottom: 7px;
+}
+
+.page-2 .p2-charts-grid > div { vertical-align: top; }
+
+.page-2 .card-title {
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 4px;
+}
+
+.page-2 .svg-wrap {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.page-2 svg {
+    display: block;
+    margin: 0;
+    max-width: 100%;
+    height: auto;
+}
+
+.page-2 .p2-bottom-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.page-2 .p2-equal-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.page-2 .p2-table-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-2 table { width: 100%; margin: 0 auto; }
+.page-2 table th { font-size: 8.4pt; padding: 6px 8px; }
+.page-2 table td { font-size: 9.2pt; padding: 6px 8px; }
+.page-2 .row-total td { font-weight: 800; }
+
+.page-2 .impact-strip-3d {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    padding: 5px 8px;
+    margin-top: 5px;
+}
+
+.page-2 .imp-item {
+    display: table-cell;
+    width: 33.33%;
+    text-align: center;
+}
+
+.page-2 .imp-lbl {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: 800;
+    color: #0F172A;
+    border-bottom: 1.5px solid #1E3A5F;
+    padding-bottom: 2px;
+    margin-bottom: 4px;
+}
+
+.page-2 .imp-val {
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+/* =========================================================
+   PÁGINA 3 · LABORATORIO
+   ========================================================= */
+.page-3 .section-header h2 { font-size: 13pt; }
+
+.page-3 .card-title {
+    font-size: 10pt;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.page-3 .summary-kv { gap: 7px; }
+
+.page-3 .summary-kv-row {
+    padding: 7px 11px;
+    font-size: 10pt;
+    color: #1E293B;
+}
+
+.page-3 .summary-kv-row .kv-val {
+    font-size: 10.5pt;
+    font-weight: 800;
+}
+
+.page-3 .summary-kv-total {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.dur-simple {
+    display: inline-block;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.dur-simple-obj {
+    font-size: 7.8pt;
+    color: #475569;
+    font-weight: 600;
+}
+
+.dur-simple-desv {
+    font-size: 8.2pt;
+    font-weight: 800;
+}
+
+.dur-simple-desv.hard { color: #B45309; }
+.dur-simple-desv.soft { color: #B91C1C; }
+
+.page-3 td .txt-muted {
+    font-size: 9pt;
+    font-weight: 600;
+    font-style: normal;
+    color: #475569;
+}
+
+.page-3 .badge {
+    font-size: 8.6pt;
+    padding: 2.5px 8px;
+}
+
+/* =========================================================
+   PÁGINA 4 · TIEMPO DE CURADO
+   ========================================================= */
+.page-full .card {
+    margin-bottom: 0;
+    padding: 10px 14px;
+}
+
+.page-full .card-title {
+    font-size: 10pt;
+    margin-bottom: 8px;
+}
+
+table.table-large {
+    width: 100%;
+    font-size: 10.5pt;
+    line-height: 1.25;
+}
+
+table.table-large th {
+    font-size: 9pt;
+    padding: 7px 10px;
+}
+
+table.table-large td {
+    padding: 6px 10px;
+}
+
+table.table-large .badge {
+    font-size: 8.8pt;
+    padding: 2.5px 9px;
+}
+
+table.table-large .badge-mini {
+    font-size: 7.5pt;
+    padding: 1px 5px;
+}
+
+/* =========================================================
+   PÁGINA 5 · CLIENTES VIP
+   ========================================================= */
+.page-vip .section-header h2 { font-size: 13pt; }
+
+.page-vip table.table-large {
+    font-size: 9.4pt;
+    line-height: 1.2;
+}
+
+.page-vip table.table-large th {
+    font-size: 8.6pt;
+    padding: 6px 8px;
+}
+
+.page-vip table.table-large td {
+    padding: 4.6px 8px;
+}
+
+.page-vip td.vip-client {
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    font-weight: 700;
+    color: #1E3A5F;
+    letter-spacing: 0.25px;
+}
+
+.curado-ok-strip {
+    margin-top: 14px;
+    padding: 7px 12px;
+    background: #F0FDF4;
+    border: 1px solid #86EFAC;
+    border-left: 4px solid #16A34A;
+    border-radius: 5px;
+    font-size: 9pt;
+    color: #14532D;
+}

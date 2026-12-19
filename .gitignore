@@ -1,0 +1,31 @@
+# Raw proprietary source code & internal build specs (NEVER commit)
+_raw_source/
+AGENT_SPEC_*.md
+
+# Excel macro / binary workbooks
+*.xlsm
+*.xlsb
+
+# Secrets and environment variables
+*.env
+.env*
+
+# Python artifacts & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Debug & temporary outputs
+output/debug_*.json
+reporting_python/output/debug_*.json
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

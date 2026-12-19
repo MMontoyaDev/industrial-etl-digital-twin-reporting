@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Informe Semanal del Proceso</title>
+</head>
+
+<body>
+
+    <!-- =========================================================
+     PÁGINA 1 · RESUMEN EJECUTIVO Y BALANCE DE TRANSFORMACIÓN
+     ========================================================= -->
+    <div class="page">
+        <header class="p1-banner">
+            <div class="p1-banner-logo">
+                <div class="p1-logo-box">
+                    <svg width="164" height="48" viewBox="0 0 164 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Planta Industrial">
+                        <!-- Emblema geométrico minimalista (bloque isométrico 3D) -->
+                        <polygon points="22,6 38,14 22,22 6,14" fill="#76A93B" stroke="#1E3A5F" stroke-width="1.2" stroke-linejoin="round"/>
+                        <polygon points="6,14 22,22 22,40 6,32" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2" stroke-linejoin="round"/>
+                        <polygon points="22,22 38,14 38,32 22,40" fill="#28527A" stroke="#1E3A5F" stroke-width="1.2" stroke-linejoin="round"/>
+                        <line x1="22" y1="22" x2="22" y2="40" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.7"/>
+                        <text x="46" y="22" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0F172A" letter-spacing="0.4">PLANTA</text>
+                        <text x="46" y="36" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#76A93B" letter-spacing="0.5">INDUSTRIAL</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="p1-banner-left">
+                <h1>INFORME SEMANAL DEL PROCESO</h1>
+                <div class="p1-subtitle">Telemetría del proceso, Auditoría de mermas, Planificación, Laboratorio y
+                    Alertas</div>
+            </div>
+            <div class="p1-banner-right">
+                <div class="p1-period-box">
+                    <div class="p1-period-label">Periodo analizado</div>
+                    <div class="p1-period-val">
+                        {% if meta.fecha_inicio and meta.fecha_fin %}
+                        <div><span class="p1-date-tag">Desde</span> {{ meta.fecha_inicio }}</div>
+                        <div><span class="p1-date-tag">Hasta</span> {{ meta.fecha_fin }}</div>
+                        {% else %}
+                        <div>{{ meta.periodo or meta.rango_fechas or '' }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- BLOQUE GLOBAL: ENGLOBA MERMA DE PROCESO + BLOQUES REAPROVECHADOS -->
+        <div class="card card-p1">
+            <div class="card-title card-title-lg">MERMA GLOBAL DEL PROCESO</div>
+
+            <div class="merma-grid-4">
+                {% for item in merma_proceso_cards %}
+                <div class="merma-col {% if item.destacado %}destacado{% endif %}">
+                    {% if item.svg %}
+                    <div class="merma-svg">{{ item.svg | safe }}</div>
+                    {% endif %}
+                    <div class="merma-title">{{ item.titulo }}</div>
+                    <div class="merma-sub">{{ item.subtitulo }}</div>
+                    <div class="merma-masa">{{ item.masa }}</div>
+                    <div class="merma-pct">{{ item.pct }}</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- SUB-BLOQUE DESACOPLADO INSIDE MERMA GLOBAL -->
+            <div class="downgrade-card">
+                <div class="downgrade-body">
+                    <div class="downgrade-info">
+                        <div class="downgrade-title">{{ downgrade_card.titulo }}</div>
+                        <div class="downgrade-sub">{{ downgrade_card.subtitulo }}</div>
+                    </div>
+                    <div class="downgrade-metrics">
+                        <div class="downgrade-masa">{{ downgrade_card.masa }}</div>
+                        <div class="downgrade-pct">{{ downgrade_card.pct }}</div>
+                    </div>
+                    <div class="downgrade-svgs">
+                        <div class="defect-box">
+                            {{ downgrade_card.svg_grieta | safe }}
+                            <span>Fisura lateral</span>
+                        </div>
+                        <div class="defect-box">
+                            {{ downgrade_card.svg_caverna | safe }}
+                            <span>Explosión</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="downgrade-note-wrap">
+                    <div class="downgrade-badge">⚠ ATENCIÓN · REAPROVECHAMIENTO INTERNO</div>
+                    <div class="downgrade-footnote">
+                        * Ese <strong>{{ downgrade_card.pct }}</strong> no significa que los bloques estén completamente
+                        destruidos por la incidencia. Solo indica que estos bloques se han destinado a máquinas internas
+                        por un defecto visible.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BALANCE DE TRANSFORMACIÓN (TABLA IZQUIERDA + LECTURA DERECHA) -->
+        <div class="card card-p1">
+            <div class="card-title card-title-lg">BALANCE DE TRANSFORMACIÓN</div>
+            <div class="balance-split">
+                <div class="balance-left">
+                    <table class="data-table data-table-p1">
+                        <thead>
+                            <tr>
+                                <th>SECCIÓN</th>
+                                <th class="num">KILOS BRUTOS</th>
+                                <th class="num">KILOS FACTURADOS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in balance %}
+                            <tr class="{% if row.es_total %}total-row{% endif %}">
+                                <td>{{ row.seccion }}</td>
+                                <td class="num">{{ row.kg_brutos }}</td>
+                                <td class="num">{{ row.kg_facturados }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="balance-right">
+                    <div class="diag-box diag-box-p1">
+                        <div class="diag-title">LECTURA DE BALANCE</div>
+                        <div class="diag-text">
+                            {% if nota_balance is string %}
+                            {{ nota_balance | replace('\n', '<br>') | safe }}
+                            {% else %}
+                            {% for linea in nota_balance %}
+                            <div>{{ linea }}</div>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- PÁGINA 2: INCIDENCIAS + ARRANQUE/FINALIZACIÓN Y CAMBIOS (BLOQUES C y D) -->
+    <!-- ====================================================================== -->
+    <div class="page page-2">
+        <div class="section-header">
+            <h2>INCIDENCIAS Y LADO DEL DEFECTO</h2>
+        </div>
+
+        <div class="kpi-strip">
+            <div class="kpi-box">
+                <div class="kpi-label">METROS TOTALES</div>
+                <div class="kpi-value">{{ calidad_intro.metros_totales }}</div>
+            </div>
+            <div class="kpi-box accent-teal">
+                <div class="kpi-label">RENDIMIENTO DEL PROCESO</div>
+                <div class="kpi-value">{{ calidad_intro.yield_vol }}</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-label">METROS SIN INCIDENCIAS</div>
+                <div class="kpi-value">{{ calidad_intro.tasa_incidencias }}</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-label">BLOQUES AUDITADOS</div>
+                <div class="kpi-value">{{ calidad_intro.total_bloques }}</div>
+            </div>
+            <div class="kpi-box accent-amber">
+                <div class="kpi-label">BLOQUES CON INCIDENCIAS</div>
+                <div class="kpi-value">{{ calidad_intro.bloques_no_ok }} <span class="kpi-sub">({{
+                        calidad_intro.bloques_no_ok_pct }})</span></div>
+            </div>
+            <div class="kpi-box accent-red">
+                <div class="kpi-label">METROS CON INCIDENCIAS</div>
+                <div class="kpi-value">{{ calidad_intro.metros_no_ok }} <span class="kpi-sub">({{
+                        calidad_intro.metros_no_ok_pct }})</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="grid-2 p2-charts-grid" style="margin-bottom:4px;">
+                <div class="col-54">
+                    <div class="card-title">TIPO DE INCIDENCIAS Y METROS REPORTADOS</div>
+                    <div class="svg-wrap">{{ svg_causas | safe }}</div>
+                </div>
+                <div class="col-46">
+                    <div class="card-title">LOCALIZACIÓN DEL DEFECTO</div>
+                    <div class="svg-wrap" style="margin-top:8px;">{{ svg_lados | safe }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p2-section-gap"></div>
+
+        <div class="section-header">
+            <h2>ARRANQUE/FINALIZACIÓN Y CAMBIOS</h2>
+        </div>
+
+        <div class="kpi-strip">
+            <div class="kpi-box">
+                <div class="kpi-label">BLOQUES AUDITADOS</div>
+                <div class="kpi-value">{{ planif_intro.total_bloques }}</div>
+            </div>
+            <div class="kpi-box accent-teal">
+                <div class="kpi-label">BLOQUES EN RÉGIMEN LIMPIO</div>
+                <div class="kpi-value">{{ planif_intro.regimen_n }} <span class="kpi-sub">({{ planif_intro.regimen_pct
+                        }})</span></div>
+            </div>
+            <div class="kpi-box accent-amber">
+                <div class="kpi-label">BLOQUES CON ARRANQUE / FINALIZACIÓN</div>
+                <div class="kpi-value">{{ planif_intro.start_stop_n }} <span class="kpi-sub">({{
+                        planif_intro.start_stop_pct }})</span></div>
+            </div>
+            <div class="kpi-box accent-red">
+                <div class="kpi-label">BLOQUES CON CAMBIOS</div>
+                <div class="kpi-value">{{ planif_intro.transiciones_n }} <span class="kpi-sub">({{
+                        planif_intro.transiciones_pct }})</span></div>
+            </div>
+        </div>
+
+        <div class="grid-2 p2-bottom-grid">
+            <div class="card col-50 p2-equal-card">
+                <div class="card-title">ARRANQUE / FINALIZACIÓN</div>
+                <div class="p2-table-center">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="t-left">Tipo de Evento</th>
+                                <th class="t-right">METROS</th>
+                                <th class="t-right">KILOS</th>
+                                <th class="t-right">KILOS POR EVENTO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in start_stop_rows %}
+                            <tr class="{% if row.es_total %}row-total{% endif %}">
+                                <td class="t-left">{{ row.evento }} <span class="txt-muted">({{ row.freq }} {{ 'vez' if
+                                        row.freq == 1 else 'veces' }})</span></td>
+                                <td class="t-right">{{ row.mts_reales }}</td>
+                                <td class="t-right">{{ row.masa_kg }}</td>
+                                <td class="t-right fw-bold">{{ row.kg_evento }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card col-50">
+                <div class="card-title">TIPOS DE CAMBIO</div>
+                <div class="svg-wrap">{{ svg_transiciones | safe }}</div>
+                <div class="impact-strip-3d">
+                    <div class="imp-item">
+                        <div class="imp-lbl">CAMBIOS TOTALES</div>
+                        <div class="imp-val">{{ transiciones_resumen_3d.freq_total }}</div>
+                    </div>
+                    <div class="imp-item">
+                        <div class="imp-lbl">METROS TOTALES</div>
+                        <div class="imp-val">{{ transiciones_resumen_3d.mts_reales }}</div>
+                    </div>
+                    <div class="imp-item">
+                        <div class="imp-lbl">KILOS TOTALES</div>
+                        <div class="imp-val">{{ transiciones_resumen_3d.masa_kg }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- PÁGINA 3: AUDITORÍA FÍSICO-FINANCIERA (LABORATORIO · BLOQUE E)         -->
+    <!-- ====================================================================== -->
+    <div class="page page-3">
+        <div class="section-header">
+            <h2>ANÁLISIS DE MUESTRAS</h2>
+        </div>
+
+        <div class="grid-2">
+            <div class="card col-62">
+                <div class="card-title">Resumen Por Lote</div>
+                <div class="summary-kv">
+                    <div class="summary-kv-row summary-kv-total">
+                        <span>Total Lotes Analizados</span>
+                        <span class="kv-val">{{ lab_intro.ensayados }}</span>
+                    </div>
+                    <div class="summary-kv-row">
+                        <span>Lotes Conformes (En Rango Financiero)</span>
+                        <span class="kv-val" style="color:#0F766E;">{{ lab_intro.conformes }} ({{
+                            lab_intro.conformes_pct }})</span>
+                    </div>
+                    <div class="summary-kv-row">
+                        <span>Sobrecoste de Densidad</span>
+                        <span class="kv-val" style="color:#B45309;">{{ lab_intro.fallo_dens }} ({{
+                            lab_intro.fallo_dens_pct }})</span>
+                    </div>
+                    <div class="summary-kv-row">
+                        <span>Desviación de Dureza</span>
+                        <span class="kv-val" style="color:#B91C1C;">{{ lab_intro.fallo_dur }} ({{
+                            lab_intro.fallo_dur_pct }})</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card col-38"
+                style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                <div class="card-title t-center" style="width:100%;">SE ANALIZAN 3 MUESTRAS DE CADA ZONA</div>
+                <div class="svg-wrap">{{ svg_bread | safe }}</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">LOTES FUERA DE ESPECIFICACIÓN</div>
+            {% if lab_rows %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nº FABRICACIÓN</th>
+                        <th>FÓRMULA</th>
+                        <th class="t-center">DENSIDAD MEDIA (kg/m³)</th>
+                        <th class="t-center">DUREZA MEDIA (kPa)</th>
+                        <th class="t-center">RESILIENCIA</th>
+                        <th class="t-center">PORO</th>
+                        <th>DESVIACIÓN DUREZA</th>
+                        <th>ALERTA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in lab_rows %}
+                    <tr>
+                        <td class="t-center fw-bold">{{ row.n_fab }}</td>
+                        <td class="t-center">{{ row.formula }}</td>
+                        <td class="t-center {% if row.dens_alerta %}txt-red{% endif %}">{{ row.dens_media }}</td>
+                        <td class="t-center {% if row.dureza_alerta %}txt-red{% endif %}">{{ row.dureza_media }}</td>
+                        <td class="t-center">{{ row.resiliencia }}</td>
+                        <td class="t-center">{{ row.poro }}</td>
+                        <td class="t-center">
+                            {% if row.dur_info.has_desv %}
+                            <div class="dur-simple">
+                                <div class="dur-simple-obj">{{ row.dur_info.obj_txt }}</div>
+                                <div class="dur-simple-desv {{ row.dur_info.cls }}">{{ row.dur_info.desv_txt }}</div>
+                            </div>
+                            {% else %}
+                            <span class="txt-muted">{{ row.dur_info.label }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="t-center">
+                            {% for al in row.alertas %}
+                            <span class="badge {{ al.cls }}">{{ al.texto }}</span>
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">100% de los lotes ensayados dentro de rango financiero y mecánico.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- PÁGINA 4: TIEMPO DE CURADO (PÁGINA COMPLETA · BLOQUE G)                -->
+    <!-- ====================================================================== -->
+    {% if curado_rows %}
+    <div class="page page-full">
+        <div class="section-header">
+            <h2>TIEMPO DE CURADO INSUFICIENTE ({{ curado_rows | length }})</h2>
+        </div>
+
+        <div class="card card-full">
+            <table class="table-large">
+                <thead>
+                    <tr>
+                        <th>Fecha fabricación</th>
+                        <th>N.º fabricación</th>
+                        <th>Fórmula</th>
+                        <th>Ancho objetivo</th>
+                        <th>Curado</th>
+                        <th>Longitud de corte prematuro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in curado_rows %}
+                    <tr>
+                        <td class="t-center">{{ row.fecha_fab }}</td>
+                        <td class="t-center fw-bold">
+                            {{ row.dni }}
+                            {% if row.tiene_lab %}<span class="badge badge-amber badge-mini">LAB</span>{% endif %}
+                        </td>
+                        <td class="t-center">{{ row.formula }}</td>
+                        <td class="t-center">{{ row.ancho_obj }}</td>
+                        <td class="t-center txt-red">{{ row.dias_curado }}</td>
+                        <td class="t-center">
+                            {% if row.es_completo %}
+                            <span class="badge badge-red">COMPLETO</span>
+                            {% else %}
+                            <span class="fw-bold" style="color:#B91C1C;">{{ row.alcance }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ====================================================================== -->
+    <!-- PÁGINA 5: CLIENTES VIP EN ZONA DE CAMBIO (PÁGINA COMPLETA · BLOQUE H)  -->
+    <!-- ====================================================================== -->
+    <div class="page page-full page-vip">
+        <div class="section-header">
+            <h2>BLOQUES CONTINUOS CON (POSIBLES) CAMBIOS ENVIADOS A CLIENTES ({{ vip_rows | length }})</h2>
+        </div>
+
+        <div class="card card-full">
+            {% if vip_rows %}
+            <table class="table-large">
+                <thead>
+                    <tr>
+                        <th>Fecha fabricación</th>
+                        <th>N.º fabricación</th>
+                        <th>Fórmula</th>
+                        <th>Ancho objetivo</th>
+                        <th>Bloques con cambios</th>
+                        <th>Clientes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in vip_rows %}
+                    <tr>
+                        <td class="t-center">{{ row.fecha_fab }}</td>
+                        <td class="t-center fw-bold">{{ row.dni }}</td>
+                        <td class="t-center">{{ row.formula }}</td>
+                        <td class="t-center">{{ row.ancho_obj }}</td>
+                        <td class="t-center fw-bold" style="color:#B45309;">{{ row.subs }}</td>
+                        <td class="t-center vip-client">{{ row.clientes }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">Sin bloques en zona de transición enviados a clientes VIP durante el periodo.</div>
+            {% endif %}
+        </div>
+        {% if not curado_rows %}
+        <div class="curado-ok-strip">
+            <strong>✓ TIEMPO DE CURADO:</strong> 100% de los bloques continuos cortados ha respetado el tiempo mínimo de curado (0
+            incidencias).
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
