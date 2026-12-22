@@ -5,6 +5,7 @@
 [![VBA In-Memory](https://img.shields.io/badge/VBA-In--Memory%20Engine%20%26%203D%20Twin-1E3A5F?style=flat-square)](./core_vba/)
 [![WeasyPrint](https://img.shields.io/badge/Reporting-Jinja2%20%2B%20SVG%20%2B%20WeasyPrint-0D9488?style=flat-square)](./reporting_python/)
 [![CI](https://github.com/MMontoyaDev/industrial-etl-digital-twin-reporting/actions/workflows/ci.yml/badge.svg)](./.github/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](./LICENSE)
 
 > Pipeline industrial *end-to-end* de ingeniería de datos, reconstrucción topológica 3D y reporting ejecutivo automatizado para manufactura continua de espuma técnica de poliuretano. Diseñado con arquitectura **Medallion (Bronze → Silver → Gold → Serving)**, observabilidad de **Caja Blanca (`DEBUG_ENGINE`)** y suite de tests reproducibles con datos 100 % sintéticos.
 
@@ -194,4 +195,7 @@ Este sistema opera hoy en un entorno industrial con restricciones de infraestruc
 
 ---
 
+## 8. Licencia y Autoría
+
+Distribuido bajo la **[Licencia MIT](LICENSE)**.  
 **Autor:** Miguel Ángel Montoya García · Ingeniería de Datos y Procesos
