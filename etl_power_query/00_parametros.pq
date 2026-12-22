@@ -21,7 +21,7 @@ in
     pRutaBase
 
 /*
-// Parámetro 2: Fuente CSV de telemetría dimensional (copiar en consulta separada en Power Query)
+// Parámetro 2: Fuente CSV de telemetría dimensional (definir como parámetro independiente en Power Query)
 let
     pFuenteTelemetria = "./data/raw/telemetria_dimensiones.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 in

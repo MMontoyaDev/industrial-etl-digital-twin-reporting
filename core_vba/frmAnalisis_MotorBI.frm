@@ -1,5 +1,5 @@
 ' ==============================================================================
-' CÓDIGO FINAL frmAnalisis V6.1 (AUDITORÍA CAJA BLANCA - 36 COLS EN DEBUG_ENGINE)
+' frmAnalisis_MotorBI V6.1 — Motor BI y Auditoría de Caja Blanca (36 cols en DEBUG_ENGINE)
 ' Arquitectura en 4 Capas Modulares sin argumentos (Inmune a 64KB y a límite '_')
 ' ==============================================================================
 Option Explicit

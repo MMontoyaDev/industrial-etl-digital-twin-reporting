@@ -1,6 +1,6 @@
 ' ==============================================================================
 ' frmParadas.frm — Formulario de Registro y Eliminación de Paradas Forzadas
-' Capa Silver -> Gold | Anonimizado y refactorizado (fix: ultimaFilaTotal)
+' Capa Silver -> Gold | Registro y recálculo sincronizado de paradas de reactor
 ' ==============================================================================
 
 Private Sub UserForm_Activate()
@@ -44,7 +44,7 @@ Private Sub btnEliminarParada_Click()
         valorActual = 0
     End If
     
-    ' Enfoque de cámara preventivo (Intacto)
+    ' Enfoque preventivo sobre la fila afectada
     Call HacerScrollYSeleccionarParadas(ws, filaEncontradafinal)
     
     If valorActual = 0 Then
@@ -74,7 +74,7 @@ Private Sub btnEliminarParada_Click()
     
     Call CalcularDeltasOptimizado(ws, ultimaFilaTotal)
     
-    ' Forzamos la llamada al nuevo motor unificado V3.1
+    ' Recálculo sincronizado del ecosistema de desperdicios
     Call CalcularEcosistemaDesperdicios(ws, ultimaFilaTotal)
     Call ConvertirEnTablasExcel
     
@@ -152,9 +152,7 @@ Private Sub HacerScrollYSeleccionarParadas(ws As Worksheet, fila As Long)
     ws.Activate
     Application.ScreenUpdating = True ' Forzamos que la pantalla se "despierte"
     
-    ' 2. LA CLAVE: Imitar a "EnfocarUltimoDiaProduccion"
-    ' Hacemos el Goto a la COLUMNA 1 (A). Esto es lo que sabemos que funciona.
-    ' Esto garantiza que la FILA correcta suba hasta arriba.
+    ' 2. Desplazamiento vertical garantizado mediante GoTo a la columna A
     Application.GoTo Reference:=ws.Cells(fila, 1), Scroll:=True
     
     ' 3. AJUSTE LATERAL
@@ -230,8 +228,7 @@ End Function
 
 
 ' ==============================================================================
-' LOGICA DE ARQUITECTURA: SUB-MOTOR DE BÚSQUEDA DE INDICES EN RAM (NUEVO)
-' Consólida las dos lógicas repetidas en una única función matemática blindada
+' SUB-MOTOR DE BÚSQUEDA DE ÍNDICES EN RAM (Lookup vectorizado por DNI)
 ' ==============================================================================
 Private Function BuscarFilaBloque(ws As Worksheet, inputFab As String, inputBloque As String) As Long
     Dim ultimaFila As Long

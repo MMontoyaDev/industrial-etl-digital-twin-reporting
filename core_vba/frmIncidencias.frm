@@ -147,7 +147,7 @@ Private Sub btnBorrar_Click()
     ' Borra la línea seleccionada
     lstIncidencias.RemoveItem lstIncidencias.ListIndex
     
-    ' --- NUEVO: SI LA LISTA QUEDA VACÍA, LIBERAR CABECERA ---
+    ' Si la lista queda vacía, desbloquear cabecera
     If lstIncidencias.ListCount = 0 Then
         txtNumeroFabricacion.Enabled = True
         txtNumeroFabricacion.BackColor = vbWhite
@@ -214,7 +214,7 @@ End Sub
 
 
 ' ==============================================================================
-' EVENTOS DE BOTONES (AHORA SON SIMPLES LLAMADAS)
+' EVENTOS DE BOTONES
 ' ==============================================================================
 Private Sub btnGuardar_Click()
     ' Modo Normal (Producción): False
@@ -232,12 +232,8 @@ End Sub
 ' ==============================================================================
 
 ' ==============================================================================
-' LÓGICA DE NEGOCIO Y GUARDADO
-' ==============================================================================
-
-' ==============================================================================
 ' LÓGICA DE NEGOCIO Y GUARDADO (MOTOR DE INYECCIÓN V2.0)
-' OPTIMIZACIÓN: I/O Blasting Reducido y Blindaje de MapReduce
+' OPTIMIZACIÓN: I/O Reducido y agregación Map-Reduce para corte en varios días
 ' ==============================================================================
 Private Sub ProcesarGuardado(esModoLineaCorteA As Boolean)
     
@@ -525,7 +521,7 @@ Private Sub ProcesarGuardado(esModoLineaCorteA As Boolean)
 End Sub
 
 ' ==============================================================================
-' FUNCIÓN DE SEGURIDAD (Incluir en el mismo módulo del UserForm)
+' CONVERSIÓN NUMÉRICA SEGURA
 ' ==============================================================================
 Private Function SafeDbl(v As Variant) As Double
     If IsNumeric(v) And Not IsEmpty(v) And Trim(CStr(v & "")) <> "" Then
@@ -548,8 +544,7 @@ End Sub
 
 
 Private Function ValidarFormulario() As Boolean
-    ' Esta función AHORA solo valida la cabecera (ID del bloque)
-    ' No valida las grietas, porque la lista puede estar vacía (caso "Borrar/Limpiar")
+    ' Valida la cabecera (ID del bloque); la lista puede estar vacía al limpiar un registro
     
     Dim mensajeError As String
     
@@ -561,8 +556,7 @@ Private Function ValidarFormulario() As Boolean
         mensajeError = mensajeError & "• Debe introducir el Nº de Bloque." & vbNewLine
     End If
     
-    ' YA NO comprobamos cmbTipoGrieta aquí.
-    ' Esa comprobación vive solo en el botón "btnAgregar".
+    ' La validación de cmbTipoGrieta se realiza al añadir elementos (btnAñadir)
 
     If mensajeError <> "" Then
         MsgBox "Por favor, corrija los siguientes errores:" & vbNewLine & mensajeError, vbExclamation

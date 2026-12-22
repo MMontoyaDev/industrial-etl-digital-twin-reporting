@@ -192,7 +192,7 @@ Sub AuditarTiempoCurado(wsProd As Worksheet, ultimaFilaProd As Long)
                         If Not dictMinFecha.Exists(DNI) Then
                             dictMinFecha.Add DNI, fCorte
                         ElseIf fCorte < dictMinFecha(DNI) Then
-                            dictMinFecha(DNI) = fCorte ' FIX: Asignación directa en lugar de .Add
+                            dictMinFecha(DNI) = fCorte
                             If Not dictMaxFecha.Exists(DNI) Then
                             dictMaxFecha.Add DNI, fCorte
                         ElseIf fCorte > dictMaxFecha(DNI) Then
@@ -252,7 +252,7 @@ Sub AuditarTiempoCurado(wsProd As Worksheet, ultimaFilaProd As Long)
                     If Not dictMinFecha.Exists(DNI) Then
                         dictMinFecha.Add DNI, fCorte
                     ElseIf fCorte < dictMinFecha(DNI) Then
-                        dictMinFecha(DNI) = fCorte ' FIX: Asignación directa
+                        dictMinFecha(DNI) = fCorte
                         If Not dictMaxFecha.Exists(DNI) Then
                         dictMaxFecha.Add DNI, fCorte
                     ElseIf fCorte > dictMaxFecha(DNI) Then
@@ -4907,7 +4907,7 @@ Sub EjecutarAuditoriaLineaA()
     
     Application.ScreenUpdating = True
     
-    ' Renderizado Final Estático (Intacto)
+    ' Renderizado final de resultados de auditoría
     Call ConvertirEnTablasExcel
     Call ConfigurarEncabezados
     Call AjustarRangoTablaExcel(wsProd)
@@ -5049,7 +5049,7 @@ Sub AnalizarDesviacionDensidad()
     
     If Not rngVecinos Is Nothing Then
         With rngVecinos.Font
-            .Color = RGB(0, 112, 192) ' Azul elegante para estimaciones
+            .Color = RGB(0, 112, 192) ' Azul para valores estimados (k-NN)
             .Italic = True
         End With
     End If
@@ -5210,7 +5210,7 @@ Sub EnfocarUltimoDiaProduccion(ws As Worksheet)
         ' Seleccionamos la fila entera para resaltar el inicio del día
         ws.Rows(filaInicioDia).Select
         
-        ' Opcional: Seleccionar solo la celda A para no "pintar" toda la fila de gris selección
+        ' Seleccionar solo la celda A de la fila objetivo
         ' ws.Cells(filaInicioDia, 1).Select
     End If
 
@@ -5615,8 +5615,7 @@ End Sub
 ' MOTOR UNIFICADO DE MÉTRICAS ACUMULADAS: DIARIA Y POR LOTE V3.0
 ' Col Q, R: Metros y % Acumulado por Lote (NºFab)
 ' Col S, T: Metros y % Acumulado por Día (Fecha)
-' NOVEDAD V3.0: Eliminación de Magic Numbers (55). Mapeo de volumen de lote
-' real mediante suma de Columna AE (Derrames).
+' Mapeo de metros teóricos reales por lote mediante suma de Columna AE (Derrames).
 ' ==============================================================================
 Sub CalcularMetricasAcumuladas(ws As Worksheet, ultimaFila As Long)
    
@@ -5639,10 +5638,10 @@ Sub CalcularMetricasAcumuladas(ws As Worksheet, ultimaFila As Long)
     Dim dictTotalesDia As Object
     Set dictTotalesDia = CreateObject("Scripting.Dictionary")
    
-    ' Reutilizamos tu función auxiliar evolucionada para los días
+    ' Cálculo de totales acumulados por día
     Call CalcularTotalesPorDia(rangoEntrada, dictTotalesDia)
    
-    ' NUEVO: Diccionario para mapear los metros teóricos REALES de cada Lote (DNI)
+    ' Diccionario de metros teóricos reales por lote (DNI)
     Dim dictTotalesLote As Object
     Set dictTotalesLote = CreateObject("Scripting.Dictionary")
    
@@ -5651,7 +5650,7 @@ Sub CalcularMetricasAcumuladas(ws As Worksheet, ultimaFila As Long)
     For j = 1 To numFilas
         tempNFab = Trim(CStr(rangoEntrada(j, 2) & "")) ' Col B (NºFab)
         If tempNFab <> "" Then
-            ' Sumamos usando tu parser local para decodificar cadenas "25 / 30"
+            ' Suma acumulada decodificando cadenas compuestas tipo "25 / 30"
             tempAE = ParsearDerramesLocal(CStr(rangoEntrada(j, 31) & ""))
             If Not dictTotalesLote.Exists(tempNFab) Then
                 dictTotalesLote.Add tempNFab, tempAE
@@ -5861,7 +5860,7 @@ Dim ws As Worksheet
     Dim GrisEncabezado As Long: GrisEncabezado = RGB(242, 242, 242) ' Gris muy claro
     Dim TextoBlanco As Long: TextoBlanco = RGB(255, 255, 255)
     
-   '1. ESCRIBIR LOS TÍTULOS (Ahora hasta DU)
+    ' 1. Escribir encabezados de tabla maestra (A4:DU4)
     ws.Range("A4").Resize(1, 125).Value = Array( _
         "FECHA", "NºFAB.", "NºBLOQUES", "BLOQUE", "DENSIDAD", "COLOR", "ANCHO", "VACIO", _
         "Delta Densidad", "Delta Vacío", "Delta Color", "Delta Ancho", _
@@ -5885,25 +5884,20 @@ Dim ws As Worksheet
         "KG_H", "KG_CL", "KG_Crít.", "KG_Cambios", "KG_0", "KG_Final", "T_Días", "Estado_T", "Sub_Bloques_T", _
         "Sub_VIP", "Clientes_Cambios")
     
-    ' APLICAR ESTILO A TODOS LOS ENCABEZADOS (A4:DU4)
-    ' Unificamos el estilo para que parezca una sola herramienta potente
+    ' Aplicar formato homogéneo de encabezados (A4:DU4)
     With ws.Range("A4:DU4")
         .Font.Bold = True
-        .Font.Name = "Segoe UI" ' Tipografía moderna estándar de Office
+        .Font.Name = "Segoe UI"
         .Font.Size = 10
         .Font.Color = TextoBlanco
         .Interior.Color = AzulCorporativo
         .HorizontalAlignment = xlCenter
         .VerticalAlignment = xlCenter
         .Borders.LineStyle = xlContinuous
-        .Borders.Color = RGB(200, 200, 200) ' Borde gris sutil entre encabezados
+        .Borders.Color = RGB(200, 200, 200)
     End With
     
-    ' Opcional: Diferenciar sutilmente las secciones cambiando ligeramente el tono
-    ' Sección Incidencias (M-P) un poco más oscura o distinta para resaltar
-    'ws.Range("M4:P4").Interior.Color = RGB(41, 70, 120) ' Un azul un pelín más oscuro
-    
-    ' Ajustar columnas
+    ' Ajustar ancho de columnas
     ws.Columns("A:DU").AutoFit
 
 End Sub
